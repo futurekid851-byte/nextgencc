@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NextGen Academy - AI Smartboard</title>
+    <link rel="icon" href="data:,"> 
     <style>
         /* ═════════ UI & STYLING ═════════ */
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
@@ -109,15 +110,12 @@
     </div>
 
     <script>
-        // ══════════════════════════════════════════════════════
-        // 1. CONFIGURATION & OFFLINE NESTED DATABASE
-        // ══════════════════════════════════════════════════════
         let engine = 'groq';
         let groqKey = '';
         let geminiKey = '';
         let chatHistory = [];
 
-        // The Offline Database - Updated for nested folder structures
+        // The Offline Database
         const SIM_DATABASE = {
             lower_primary: { 
                 force: './html/forces-and-motion-basics/forces-and-motion-basics_en.html',
@@ -137,7 +135,6 @@
         };
 
         const NOVA_PROMPT = `You are Nova, an AI science teacher. 
-
 CRITICAL RULES:
 1. You MUST reply ONLY in valid JSON. Do not use markdown blocks like \`\`\`json.
 2. Analyze the user's question and estimate their grade level. Choose ONE: "lower_primary", "middle_school", or "high_school".
@@ -147,4 +144,164 @@ CRITICAL RULES:
 Your JSON output MUST match this exact format:
 {
   "grade_level": "middle_school",
-  "topic_key": "atom
+  "topic_key": "atom",
+  "speech": "Great question! Let's build an atom. Look at the board and drag a proton to the center."
+}`;
+
+        // Setup & Save Keys
+        function saveKeys() {
+            engine = document.getElementById('engine-select').value;
+            groqKey = document.getElementById('groq-key').value.trim();
+            geminiKey = document.getElementById('gemini-key').value.trim();
+            alert('Settings Saved! Active Engine: ' + engine.toUpperCase());
+        }
+
+        // UI Helpers
+        function setStatus(text) { document.getElementById('board-status').textContent = text; }
+        function showThinking() { document.getElementById('thinking-indicator').style.display = 'block'; }
+        function hideThinking() { document.getElementById('thinking-indicator').style.display = 'none'; }
+        
+        function esc(str) {
+            const p = document.createElement('p');
+            p.textContent = str;
+            return p.innerHTML;
+        }
+
+        function addUserMsg(text) {
+            const log = document.getElementById('chat-log');
+            log.insertAdjacentHTML('beforeend', `<div class="message msg-user">${esc(text)}</div>`);
+            log.appendChild(document.getElementById('thinking-indicator'));
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function addNovaMsg(text) {
+            const log = document.getElementById('chat-log');
+            log.insertAdjacentHTML('beforeend', `<div class="message msg-nova">${text}</div>`);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-IN'; 
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function startDictation() {
+            if (window.hasOwnProperty('webkitSpeechRecognition')) {
+                const recognition = new webkitSpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = "en-IN";
+                setStatus('Status: Listening to your voice...');
+                recognition.start();
+                recognition.onresult = function(e) {
+                    document.getElementById('user-input').value = e.results[0][0].transcript;
+                    recognition.stop();
+                    askNova();
+                };
+            } else {
+                alert("Voice recognition not supported in this browser.");
+            }
+        }
+
+        // Manual Sidebar Click
+        function loadSim(key, label, btnElement) {
+            document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('active'));
+            if(btnElement) btnElement.classList.add('active');
+            
+            document.getElementById('board-topic').textContent = label;
+            
+            const url = SIM_DATABASE['middle_school'][key] || SIM_DATABASE['lower_primary'][key] || SIM_DATABASE['high_school'][key];
+            if(url) {
+                document.getElementById('sim-canvas').src = url;
+            }
+        }
+
+        // AI Engine
+        async function askNova() {
+            const inputEl = document.getElementById('user-input');
+            const userText = inputEl.value.trim();
+            if (!userText) return;
+
+            addUserMsg(userText);
+            inputEl.value = '';
+            showThinking();
+            setStatus('Status: Nova is thinking...');
+
+            try {
+                let rawReply = '';
+
+                if (engine === 'groq') {
+                    if (!groqKey) throw new Error("Please enter your Groq API Key.");
+                    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${groqKey}` },
+                        body: JSON.stringify({
+                            model: 'llama-3.1-8b-instant',
+                            messages: [
+                                { role: 'system', content: NOVA_PROMPT },
+                                ...chatHistory.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts[0].text })),
+                                { role: 'user', content: userText }
+                            ],
+                            temperature: 0.7, max_tokens: 350
+                        })
+                    });
+                    const data = await res.json();
+                    if(data.error) throw new Error(data.error.message);
+                    rawReply = data.choices[0].message.content;
+                } 
+                else if (engine === 'gemini') {
+                    if (!geminiKey) throw new Error("Please enter your Gemini API Key.");
+                    const formattedHistory = chatHistory.map(m => ({ role: m.role, parts: m.parts }));
+                    formattedHistory.push({ role: 'user', parts: [{text: userText}] });
+
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiKey}`, {
+                        method: 'POST',
+                        headers: {'Content-Type':'application/json'},
+                        body: JSON.stringify({
+                            system_instruction: { parts: [{text: NOVA_PROMPT}] },
+                            contents: formattedHistory,
+                            generationConfig: { temperature: 0.7 }
+                        })
+                    });
+                    const data = await res.json();
+                    if(data.error) throw new Error(data.error.message);
+                    rawReply = data.candidates[0].content.parts[0].text;
+                }
+
+                rawReply = rawReply.replace(/```json/g, '').replace(/```/g, '').trim();
+                const aiData = JSON.parse(rawReply);
+
+                if (aiData.grade_level && aiData.topic_key) {
+                    const specificSimFile = SIM_DATABASE[aiData.grade_level][aiData.topic_key];
+                    if (specificSimFile) {
+                        document.getElementById('sim-canvas').src = specificSimFile;
+                        
+                        document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('active'));
+                        const matchingBtn = Array.from(document.querySelectorAll('.t-btn')).find(b => b.getAttribute('onclick').includes(aiData.topic_key));
+                        if (matchingBtn) {
+                            matchingBtn.classList.add('active');
+                            document.getElementById('board-topic').textContent = matchingBtn.textContent.replace(/[^\w\s]/g, '').trim(); 
+                        }
+                    }
+                }
+
+                chatHistory.push({role: 'user', parts: [{text: userText}]});
+                chatHistory.push({role: 'model', parts: [{text: rawReply}]}); 
+                
+                hideThinking();
+                setStatus('Status: Online');
+                addNovaMsg(esc(aiData.speech).replace(/\n/g,'<br>'));
+                speak(aiData.speech);
+
+            } catch(e) {
+                hideThinking();
+                setStatus('Status: Error');
+                addNovaMsg(`⚠️ Connection Error: Please make sure your API key is pasted and saved on the left. (${e.message})`);
+                console.error(e);
+            }
+        }
+    </script>
+</body>
+</html>
