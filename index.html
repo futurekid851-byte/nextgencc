@@ -92,7 +92,7 @@
         </div>
         <div class="iframe-container">
             <div id="sim-fallback" style="display:none;">Loading simulation...</div>
-            <iframe id="sim-canvas" src="./html/gravity-and-orbits/gravity-and-orbits.html" allowfullscreen></iframe>
+            <iframe id="sim-canvas" src="./html/gravity-and-orbits/gravity-and-orbits_en-iframe.html" allowfullscreen></iframe>
         </div>
     </div>
 
@@ -116,22 +116,22 @@
         let chatHistory = [];
 
         // ═════ THE CORRECTED OFFLINE DATABASE ═════
-        // Notice there are no "_en" tags at the end of the files!
+        // Now using the exact "_en-iframe.html" suffix your files have
         const SIM_DATABASE = {
             lower_primary: { 
-                force: './html/forces-and-motion-basics/forces-and-motion-basics.html',
-                light: './html/color-vision/color-vision.html'
+                force: './html/forces-and-motion-basics/forces-and-motion-basics_en-iframe.html',
+                light: './html/color-vision/color-vision_en-iframe.html'
             },
             middle_school: { 
-                solar: './html/gravity-and-orbits/gravity-and-orbits.html',
-                atom:  './html/build-an-atom/build-an-atom.html',
-                wave:  './html/wave-on-a-string/wave-on-a-string.html',
-                density: './html/density/density.html'
+                solar: './html/gravity-and-orbits/gravity-and-orbits_en-iframe.html',
+                atom:  './html/build-an-atom/build-an-atom_en-iframe.html',
+                wave:  './html/wave-on-a-string/wave-on-a-string_en-iframe.html',
+                density: './html/density/density_en-iframe.html'
             },
             high_school: { 
-                circuit: './html/circuit-construction-kit-dc/circuit-construction-kit-dc.html',
-                dna:     './html/gene-expression-essentials/gene-expression-essentials.html',
-                atom:    './html/rutherford-scattering/rutherford-scattering.html' 
+                circuit: './html/circuit-construction-kit-dc/circuit-construction-kit-dc_en-iframe.html',
+                dna:     './html/gene-expression-essentials/gene-expression-essentials_en-iframe.html',
+                atom:    './html/rutherford-scattering/rutherford-scattering_en-iframe.html' 
             }
         };
 
