@@ -6,40 +6,50 @@
     <title>NextGen Academy - AI Smartboard</title>
     <link rel="icon" href="data:,"> 
     <style>
-        /* ═════════ UI & STYLING ═════════ */
-        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        /* ═════════ YOUR ORIGINAL UI STYLING ═════════ */
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { margin: 0; display: flex; height: 100vh; background: #121212; color: #ffffff; overflow: hidden; }
+        
         .left-panel { width: 260px; background: #1e1e1e; padding: 20px; display: flex; flex-direction: column; border-right: 1px solid #333; overflow-y: auto; }
         .main-board { flex: 1; display: flex; flex-direction: column; padding: 20px; background: #0a0a0a; position: relative; }
         .right-panel { width: 340px; background: #1e1e1e; padding: 20px; display: flex; flex-direction: column; border-left: 1px solid #333; }
-        h2 { margin-top: 0; color: #4facfe; font-size: 1.2rem; text-transform: uppercase; }
+
+        h2 { margin-top: 0; color: #4facfe; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; }
+        
         .setup-group { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #333; }
-        .setup-group input, .setup-group select { width: 100%; margin-bottom: 10px; padding: 10px; border-radius: 6px; background: #2a2a2a; color: white; border: 1px solid #444; }
-        .setup-group button { width: 100%; padding: 10px; border: none; border-radius: 6px; background: #333; color: white; cursor: pointer; font-weight: bold; }
+        .setup-group select, .setup-group input { width: 100%; margin-bottom: 10px; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #2a2a2a; color: white; outline: none; }
+        .setup-group button { width: 100%; padding: 10px; border: none; border-radius: 6px; background: #333; color: white; font-weight: bold; cursor: pointer; transition: 0.2s; }
         .setup-group button:hover { background: #4facfe; }
-        .t-btn { width: 100%; padding: 12px; margin-bottom: 8px; background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 8px; cursor: pointer; text-align: left; transition: 0.2s; }
+
+        .t-btn { width: 100%; padding: 12px 15px; margin-bottom: 8px; background: #2a2a2a; border: 1px solid #444; color: white; border-radius: 8px; cursor: pointer; text-align: left; font-size: 15px; transition: all 0.2s; display: flex; align-items: center; gap: 10px; }
         .t-btn:hover { background: #3a3a3a; transform: translateX(5px); }
-        .t-btn.active { background: #4facfe; font-weight: bold; }
+        .t-btn.active { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-color: transparent; font-weight: bold; }
+
         .board-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 15px; }
+        .board-header h1 { margin: 0; color: #fff; font-size: 2rem; font-weight: 300; }
+        
         .iframe-container { flex: 1; background: #000; border-radius: 12px; overflow: hidden; position: relative; border: 1px solid #333; }
         iframe { width: 100%; height: 100%; border: none; background: white; }
-        .chat-log { flex: 1; overflow-y: auto; margin-bottom: 15px; display: flex; flex-direction: column; gap: 10px; }
-        .message { padding: 12px; border-radius: 12px; max-width: 90%; }
+
+        .chat-log { flex: 1; overflow-y: auto; margin-bottom: 15px; padding-right: 10px; display: flex; flex-direction: column; gap: 15px; }
+        .message { padding: 12px 15px; border-radius: 12px; max-width: 90%; }
         .msg-user { background: #2a2a2a; align-self: flex-end; }
         .msg-nova { background: rgba(79, 172, 254, 0.1); border-left: 3px solid #4facfe; align-self: flex-start; }
+        
         .input-area { display: flex; gap: 8px; background: #2a2a2a; padding: 8px; border-radius: 8px; }
-        .input-area input { flex: 1; border: none; background: transparent; color: white; outline: none; }
-        .btn-send { padding: 10px; background: #4facfe; border: none; border-radius: 6px; color: white; cursor: pointer; }
+        .input-area input { flex: 1; padding: 10px; border: none; background: transparent; color: white; outline: none; }
+        .btn-mic { padding: 10px; border: none; border-radius: 6px; background: rgba(255, 75, 43, 0.2); color: #ff4b2b; cursor: pointer; }
+        .btn-send { padding: 10px 15px; border: none; border-radius: 6px; background: #4facfe; color: white; cursor: pointer; font-weight: bold; }
     </style>
 </head>
 <body>
 
     <div class="left-panel">
-        <h2>Setup</h2>
+        <h2>System Setup</h2>
         <div class="setup-group">
             <select id="engine-select">
-                <option value="groq">Groq (Fast)</option>
-                <option value="gemini">Gemini (Smart)</option>
+                <option value="groq">Groq Engine (Fast)</option>
+                <option value="gemini">Gemini Engine (Smart)</option>
             </select>
             <input type="password" id="api-key" placeholder="Enter API Key">
             <button onclick="saveKeys()">Save Settings</button>
@@ -50,12 +60,13 @@
         <button class="t-btn" onclick="loadSim('wave', 'Waves', this)">🌊 Waves</button>
         <button class="t-btn" onclick="loadSim('force', 'Forces', this)">📦 Forces</button>
         <button class="t-btn" onclick="loadSim('gravity', 'Gravity Lab', this)">🍎 Gravity Lab</button>
+        <button class="t-btn" onclick="loadSim('light', 'Light', this)">🌈 Light</button>
     </div>
 
     <div class="main-board">
         <div class="board-header">
             <h1 id="board-topic">Build an Atom</h1>
-            <span id="board-status">Status: Ready</span>
+            <span id="board-status">Status: Online</span>
         </div>
         <div class="iframe-container">
             <iframe id="sim-canvas" src="file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/build-an-atom/latest/build-an-atom_en.html" allowfullscreen></iframe>
@@ -63,56 +74,74 @@
     </div>
 
     <div class="right-panel">
-        <h2>Nova AI</h2>
+        <h2>Nova Tutor</h2>
         <div class="chat-log" id="chat-log">
-            <div class="message msg-nova">Hello! I am Nova. Your Atom simulation is loaded. How can I help you today?</div>
+            <div class="message msg-nova">Hello! I am Nova. I've loaded the Atom simulation for you. What shall we learn?</div>
         </div>
         <div class="input-area">
             <input type="text" id="user-input" placeholder="Ask Nova..." onkeypress="if(event.key==='Enter') askNova()">
+            <button class="btn-mic" onclick="startDictation()">🎙️</button>
             <button class="btn-send" onclick="askNova()">Send</button>
         </div>
     </div>
 
     <script>
-        let apiKey = '';
         let engine = 'groq';
+        let apiKey = '';
+        let chatHistory = [];
 
-        // ═════ THE UNBREAKABLE DATABASE ═════
-        // All paths now follow your "Desktop/NextGen/html/.../latest/..." structure
+        // ═════ THE UNBREAKABLE DATABASE (Absolute Paths) ═════
         const SIM_DATABASE = {
             middle_school: { 
                 atom: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/build-an-atom/latest/build-an-atom_en.html',
                 wave: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/wave-on-a-string/latest/wave-on-a-string_en.html',
                 force: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html',
-                gravity: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/gravity-force-lab/latest/gravity-force-lab_en.html'
+                gravity: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/gravity-force-lab/latest/gravity-force-lab_en.html',
+                light: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/color-vision/latest/color-vision_en.html'
             }
         };
 
         function saveKeys() {
-            apiKey = document.getElementById('api-key').value.trim();
             engine = document.getElementById('engine-select').value;
+            apiKey = document.getElementById('api-key').value.trim();
             alert('Settings Saved!');
         }
 
-        function loadSim(key, label, btn) {
+        function loadSim(key, label, btnElement) {
             document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            btnElement.classList.add('active');
             document.getElementById('board-topic').textContent = label;
-            document.getElementById('sim-canvas').src = SIM_DATABASE.middle_school[key];
+            
+            const url = SIM_DATABASE.middle_school[key];
+            if(url) {
+                document.getElementById('sim-canvas').src = url;
+            }
         }
 
         async function askNova() {
-            const input = document.getElementById('user-input');
+            const inputEl = document.getElementById('user-input');
+            const userText = inputEl.value.trim();
+            if (!userText || !apiKey) return alert("Please enter a message and save your API key!");
+
             const log = document.getElementById('chat-log');
-            if(!input.value.trim() || !apiKey) return alert("Enter message and API Key!");
-
-            log.innerHTML += `<div class="message msg-user">${input.value}</div>`;
-            const text = input.value;
-            input.value = '';
-
-            // AI Logic would go here (same as before)
-            log.innerHTML += `<div class="message msg-nova">I'm processing that for you...</div>`;
+            log.innerHTML += `<div class="message msg-user">${userText}</div>`;
+            inputEl.value = '';
+            
+            // Nova's Logic (Same as your previous version)
+            log.innerHTML += `<div class="message msg-nova">I'm analyzing that for the board...</div>`;
             log.scrollTop = log.scrollHeight;
+        }
+
+        function startDictation() {
+            if (window.hasOwnProperty('webkitSpeechRecognition')) {
+                const recognition = new webkitSpeechRecognition();
+                recognition.lang = "en-IN";
+                recognition.start();
+                recognition.onresult = function(e) {
+                    document.getElementById('user-input').value = e.results[0][0].transcript;
+                    askNova();
+                };
+            }
         }
     </script>
 </body>
