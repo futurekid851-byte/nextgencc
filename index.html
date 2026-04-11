@@ -10,15 +10,12 @@
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { margin: 0; display: flex; height: 100vh; background: #121212; color: #ffffff; overflow: hidden; }
         
-        /* Layout Panels */
         .left-panel { width: 260px; background: #1e1e1e; padding: 20px; display: flex; flex-direction: column; border-right: 1px solid #333; overflow-y: auto; }
         .main-board { flex: 1; display: flex; flex-direction: column; padding: 20px; background: #0a0a0a; position: relative; }
         .right-panel { width: 340px; background: #1e1e1e; padding: 20px; display: flex; flex-direction: column; border-left: 1px solid #333; }
 
-        /* Typography & Headings */
         h2 { margin-top: 0; color: #4facfe; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; }
         
-        /* Left Panel - Setup & Buttons */
         .setup-group { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #333; }
         .setup-group select, .setup-group input { width: 100%; margin-bottom: 10px; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #2a2a2a; color: white; outline: none; }
         .setup-group select:focus, .setup-group input:focus { border-color: #4facfe; }
@@ -29,7 +26,6 @@
         .t-btn:hover { background: #3a3a3a; transform: translateX(5px); }
         .t-btn.active { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-color: transparent; font-weight: bold; box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3); }
 
-        /* Main Board - Visual Area */
         .board-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 15px; }
         .board-header h1 { margin: 0; color: #fff; font-size: 2rem; font-weight: 300; }
         .board-header #board-status { color: #888; font-size: 0.9rem; }
@@ -38,7 +34,6 @@
         iframe { width: 100%; height: 100%; border: none; background: white; }
         #sim-fallback { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #666; font-size: 1.2rem; pointer-events: none; }
 
-        /* Right Panel - Chat UI */
         .chat-log { flex: 1; overflow-y: auto; margin-bottom: 15px; padding-right: 10px; font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 15px; }
         .chat-log::-webkit-scrollbar { width: 6px; }
         .chat-log::-webkit-scrollbar-thumb { background: #444; border-radius: 3px; }
@@ -49,7 +44,6 @@
         
         .thinking { font-style: italic; color: #4facfe; display: none; align-self: flex-start; padding: 5px 15px; font-size: 0.9rem; }
         
-        /* Input Area */
         .input-area { display: flex; gap: 8px; background: #2a2a2a; padding: 8px; border-radius: 8px; }
         .input-area input { flex: 1; padding: 10px; border: none; background: transparent; color: white; outline: none; }
         .btn-mic { padding: 10px 12px; border: none; border-radius: 6px; background: rgba(255, 75, 43, 0.2); color: #ff4b2b; cursor: pointer; transition: 0.2s; font-size: 1.1rem; }
@@ -75,7 +69,7 @@
         </div>
 
         <h2>Curriculum</h2>
-        <button class="t-btn active" onclick="loadSim('solar', 'Solar System', this)">🪐 Solar System</button>
+        <button class="t-btn active" onclick="loadSim('solar', 'Gravity Lab', this)">🍎 Gravity Lab</button>
         <button class="t-btn" onclick="loadSim('atom', 'Build an Atom', this)">⚛️ Atoms</button>
         <button class="t-btn" onclick="loadSim('wave', 'Waves', this)">🌊 Waves</button>
         <button class="t-btn" onclick="loadSim('circuit', 'Circuits', this)">🔋 Circuits</button>
@@ -87,12 +81,12 @@
 
     <div class="main-board">
         <div class="board-header">
-            <h1 id="board-topic">Solar System</h1>
+            <h1 id="board-topic">Gravity Lab</h1>
             <span id="board-status">Status: Online</span>
         </div>
         <div class="iframe-container">
             <div id="sim-fallback" style="display:none;">Loading simulation...</div>
-            <iframe id="sim-canvas" src="./html/gravity-and-orbits/gravity-and-orbits_en-iframe.html" allowfullscreen></iframe>
+            <iframe id="sim-canvas" src="./html/gravity-force-lab/index.html" allowfullscreen></iframe>
         </div>
     </div>
 
@@ -115,15 +109,15 @@
         let geminiKey = '';
         let chatHistory = [];
 
-        // ═════ THE CORRECTED OFFLINE DATABASE ═════
-        // Now using the exact "_en-iframe.html" suffix your files have
+        // ═════ THE CORRECTED DATABASE ═════
         const SIM_DATABASE = {
             lower_primary: { 
                 force: './html/forces-and-motion-basics/forces-and-motion-basics_en-iframe.html',
                 light: './html/color-vision/color-vision_en-iframe.html'
             },
             middle_school: { 
-                solar: './html/gravity-and-orbits/gravity-and-orbits_en-iframe.html',
+                // Using exactly what you found: index.html
+                solar: './html/gravity-force-lab/index.html', 
                 atom:  './html/build-an-atom/build-an-atom_en-iframe.html',
                 wave:  './html/wave-on-a-string/wave-on-a-string_en-iframe.html',
                 density: './html/density/density_en-iframe.html'
@@ -149,7 +143,6 @@ Your JSON output MUST match this exact format:
   "speech": "Great question! Let's build an atom. Look at the board and drag a proton to the center."
 }`;
 
-        // Setup & Save Keys
         function saveKeys() {
             engine = document.getElementById('engine-select').value;
             groqKey = document.getElementById('groq-key').value.trim();
@@ -157,7 +150,6 @@ Your JSON output MUST match this exact format:
             alert('Settings Saved! Active Engine: ' + engine.toUpperCase());
         }
 
-        // UI Helpers
         function setStatus(text) { document.getElementById('board-status').textContent = text; }
         function showThinking() { document.getElementById('thinking-indicator').style.display = 'block'; }
         function hideThinking() { document.getElementById('thinking-indicator').style.display = 'none'; }
@@ -206,21 +198,18 @@ Your JSON output MUST match this exact format:
             }
         }
 
-        // Manual Sidebar Click
         function loadSim(key, label, btnElement) {
             document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('active'));
             if(btnElement) btnElement.classList.add('active');
             
             document.getElementById('board-topic').textContent = label;
             
-            // Prioritize finding the link in the database
             const url = SIM_DATABASE['middle_school'][key] || SIM_DATABASE['lower_primary'][key] || SIM_DATABASE['high_school'][key];
             if(url) {
                 document.getElementById('sim-canvas').src = url;
             }
         }
 
-        // AI Engine
         async function askNova() {
             const inputEl = document.getElementById('user-input');
             const userText = inputEl.value.trim();
