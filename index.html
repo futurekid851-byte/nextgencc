@@ -173,7 +173,7 @@
             </div>
         </div>
         <div class="visual-container">
-            <iframe id="smart-frame" src="file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/build-an-atom/latest/build-an-atom_en.html?screens=1" allowfullscreen></iframe>
+            <iframe id="smart-frame" src="./html/build-an-atom/latest/build-an-atom_en.html?screens=1" allowfullscreen></iframe>
         </div>
     </div>
 
@@ -198,27 +198,27 @@
         let config = { engine: 'groq', groqKey: '', geminiKey: '', history: [] };
         let boardHistory = []; 
 
-        // ═════ THE COMPLETE DEEP-LINKED DATABASE ═════
+        // ═════ THE COMPLETE RELATIVE PATH DATABASE (Server-Ready) ═════
         const ACADEMY_DB = {
             middle_school: {
                 // ATOMS (3 Screens)
-                atom_basic: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/build-an-atom/latest/build-an-atom_en.html?screens=1',
-                atom_symbol: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/build-an-atom/latest/build-an-atom_en.html?screens=2',
-                atom_game: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/build-an-atom/latest/build-an-atom_en.html?screens=3',
+                atom_basic: './html/build-an-atom/latest/build-an-atom_en.html?screens=1',
+                atom_symbol: './html/build-an-atom/latest/build-an-atom_en.html?screens=2',
+                atom_game: './html/build-an-atom/latest/build-an-atom_en.html?screens=3',
                 
                 // FORCES & MOTION (4 Screens)
-                force_net: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html?screens=1',
-                force_motion: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html?screens=2',
-                force_friction: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html?screens=3',
-                force_acceleration: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html?screens=4',
+                force_net: './html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html?screens=1',
+                force_motion: './html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html?screens=2',
+                force_friction: './html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html?screens=3',
+                force_acceleration: './html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html?screens=4',
 
                 // CIRCUITS (2 Screens)
-                circuit_intro: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html?screens=1',
-                circuit_lab: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html?screens=2',
+                circuit_intro: './html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html?screens=1',
+                circuit_lab: './html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html?screens=2',
 
-                // SINGLE SCREEN LABS (No deep links required)
-                wave: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/wave-on-a-string/latest/wave-on-a-string_en.html',
-                gravity: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/gravity-force-lab/latest/gravity-force-lab_en.html'
+                // SINGLE SCREEN LABS
+                wave: './html/wave-on-a-string/latest/wave-on-a-string_en.html',
+                gravity: './html/gravity-force-lab/latest/gravity-force-lab_en.html'
             }
         };
 
@@ -248,11 +248,11 @@
             const currentTitle = document.getElementById('active-title').textContent;
             
             // Save to history if we are moving to a NEW page
-            if (currentFrame && currentFrame !== ACADEMY_DB.middle_school[key]) {
+            if (currentFrame && !currentFrame.endsWith(ACADEMY_DB.middle_school[key].replace('./', ''))) {
                 boardHistory.push({ url: currentFrame, title: currentTitle });
             }
 
-            // Update UI Sidebar highlighting (finds base word like 'force' or 'atom')
+            // Update UI Sidebar highlighting
             if (btn) {
                 document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
@@ -279,7 +279,6 @@
                 document.getElementById('smart-frame').src = previousPage.url;
                 document.getElementById('active-title').textContent = previousPage.title;
                 
-                // Fancy status update for going back
                 document.getElementById('sys-status').textContent = "Restoring Previous State...";
                 setTimeout(() => { document.getElementById('sys-status').textContent = "Smartboard: Online"; }, 800);
             } else {
@@ -369,7 +368,6 @@
                 const aiData = JSON.parse(cleanJson);
 
                 if(aiData.topic_key && ACADEMY_DB.middle_school[aiData.topic_key]) {
-                    // Create a readable title from the topic key (e.g. "force_friction" -> "Force Friction")
                     let readableTitle = aiData.topic_key.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
                     switchBoard(aiData.topic_key, readableTitle, null);
                 }
