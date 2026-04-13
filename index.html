@@ -7,7 +7,7 @@
     <link rel="icon" href="data:,">
     <style>
         /* ================================================================
-        PREMIUM SMARTBOARD UI STYLING - FULL ORIGINAL VERSION
+        PREMIUM SMARTBOARD UI STYLING
         ================================================================
         */
         :root {
@@ -24,32 +24,55 @@
 
         * { box-sizing: border-box; outline: none; }
         body { 
-            margin: 0; padding: 0;
+            margin: 0; 
+            padding: 0;
             background: var(--bg-dark); 
             color: var(--text-main); 
-            font-family: 'Inter', 'Segoe UI', sans-serif;
-            display: flex; height: 100vh; overflow: hidden;
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            display: flex; 
+            height: 100vh; 
+            overflow: hidden;
         }
 
-        /* NAVIGATION PANEL */
+        /* ═════════ LEFT NAVIGATION PANEL ═════════ */
         .left-panel { 
-            width: 280px; background: var(--panel-bg); 
-            display: flex; flex-direction: column; 
-            border-right: 1px solid #2d334a; z-index: 10;
+            width: 280px; 
+            background: var(--panel-bg); 
+            display: flex; 
+            flex-direction: column; 
+            border-right: 1px solid #2d334a;
+            z-index: 10;
         }
 
-        .brand-area { padding: 25px; background: rgba(0,0,0,0.2); border-bottom: 1px solid #2d334a; }
-        .brand-area h2 { 
-            margin: 0; font-size: 1.4rem; 
+        .brand-area {
+            padding: 25px;
+            background: rgba(0,0,0,0.2);
+            border-bottom: 1px solid #2d334a;
+        }
+
+        .brand-area h2 {
+            margin: 0;
+            font-size: 1.4rem;
             background: linear-gradient(to right, var(--accent), var(--accent-glow));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            font-weight: 800; letter-spacing: -0.5px;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: -0.5px;
         }
 
-        .nav-content { flex: 1; overflow-y: auto; padding: 20px; }
-        .section-label { 
-            font-size: 0.75rem; text-transform: uppercase; color: var(--text-dim);
-            letter-spacing: 1.5px; margin: 20px 0 10px 5px; font-weight: 700;
+        .nav-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            letter-spacing: 1.5px;
+            margin: 20px 0 10px 5px;
+            font-weight: 700;
         }
 
         /* DUAL KEY SETUP CARD */
@@ -70,65 +93,224 @@
         }
 
         .primary-btn {
-            width: 100%; padding: 12px; border: none; border-radius: 8px;
-            background: var(--accent); color: white; font-weight: 600;
-            cursor: pointer; transition: 0.3s;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
         }
 
-        .primary-btn:hover { background: var(--accent-glow); box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4); }
+        .primary-btn:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+        }
 
-        /* TOPIC BUTTONS */
+        /* Topic Buttons */
         .t-btn {
-            width: 100%; padding: 14px; margin-bottom: 10px;
-            background: transparent; border: 1px solid #2d334a;
-            color: var(--text-main); border-radius: 10px; cursor: pointer;
-            text-align: left; display: flex; align-items: center; gap: 12px;
-            transition: 0.2s;
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 10px;
+            background: transparent;
+            border: 1px solid #2d334a;
+            color: var(--text-main);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .t-btn:hover { background: #1e2235; border-color: var(--accent); transform: translateX(5px); }
+        .t-btn i { font-style: normal; font-size: 1.2rem; }
+
+        .t-btn:hover {
+            background: #1e2235;
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
         .t-btn.active {
             background: linear-gradient(135deg, var(--accent) 0%, var(--accent-glow) 100%);
-            border-color: transparent; font-weight: 700;
+            border-color: transparent;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.2);
         }
 
-        /* MAIN SMARTBOARD */
-        .main-board { flex: 1; display: flex; flex-direction: column; background: var(--bg-dark); }
-        .board-header { padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; }
-        .visual-container { 
-            flex: 1; margin: 0 40px 40px 40px; background: #000; 
-            border-radius: 20px; overflow: hidden; border: 2px solid #1e2235;
+        /* ═════════ MAIN SMARTBOARD AREA ═════════ */
+        .main-board {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-dark);
+            position: relative;
+        }
+
+        .board-header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topic-display h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 300;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        .visual-container {
+            flex: 1;
+            margin: 0 40px 40px 40px;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #1e2235;
+            position: relative;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         }
-        iframe { width: 100%; height: 100%; border: none; background: white; }
 
-        /* RIGHT TUTOR PANEL */
-        .right-panel { width: 360px; background: var(--panel-bg); border-left: 1px solid #2d334a; display: flex; flex-direction: column; }
-        .chat-container { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
-        .msg { max-width: 85%; padding: 12px 16px; border-radius: 15px; font-size: 0.95rem; animation: slideIn 0.3s ease; }
-        .user-msg { background: var(--user-msg); align-self: flex-end; border-bottom-right-radius: 2px; }
-        .nova-msg { background: var(--nova-msg); border-left: 4px solid var(--accent); align-self: flex-start; }
-        
-        .input-box { padding: 20px; background: rgba(0,0,0,0.2); border-top: 1px solid #2d334a; }
-        .input-wrapper { display: flex; gap: 10px; background: #0f172a; padding: 8px; border-radius: 12px; border: 1px solid #334155; }
-        .input-wrapper input { flex: 1; background: transparent; border: none; color: white; padding-left: 10px; }
-        .send-btn { background: var(--accent); border: none; color: white; padding: 10px 15px; border-radius: 8px; cursor: pointer; }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
 
-        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* ═════════ RIGHT AI TUTOR PANEL ═════════ */
+        .right-panel {
+            width: 360px;
+            background: var(--panel-bg);
+            border-left: 1px solid #2d334a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tutor-header {
+            padding: 25px;
+            border-bottom: 1px solid #2d334a;
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .msg {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            animation: slideIn 0.3s ease;
+        }
+
+        .user-msg {
+            background: var(--user-msg);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .nova-msg {
+            background: var(--nova-msg);
+            border-left: 4px solid var(--accent);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .thinking {
+            display: none;
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-left: 5px;
+            font-style: italic;
+        }
+
+        .input-box {
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-top: 1px solid #2d334a;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+            background: #0f172a;
+            padding: 8px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            padding-left: 10px;
+        }
+
+        .mic-btn {
+            background: rgba(255, 75, 43, 0.1);
+            border: none;
+            color: var(--danger);
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .send-btn {
+            background: var(--accent);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body>
 
     <div class="left-panel">
-        <div class="brand-area"><h2>NEXTGEN ACADEMY</h2></div>
+        <div class="brand-area">
+            <h2>NEXTGEN ACADEMY</h2>
+        </div>
         
         <div class="nav-content">
             <div class="section-label">Engine Config</div>
             <div class="setup-card">
                 <label>Active Brain</label>
                 <select id="engine-choice">
-                    <option value="groq">Groq Engine</option>
-                    <option value="gemini">Gemini Engine</option>
+                    <option value="groq">Groq Llama 3 (Fast)</option>
+                    <option value="gemini">Gemini 1.5 (Smart)</option>
                 </select>
                 
                 <label>Groq API Key</label>
@@ -137,82 +319,208 @@
                 <label>Gemini API Key</label>
                 <input type="password" id="gemini-key-input" placeholder="Paste Gemini Key">
                 
-                <button class="primary-btn" onclick="saveConfig()">Save All Settings</button>
+                <button class="primary-btn" onclick="initEngine()">Connect Nova</button>
             </div>
 
             <div class="section-label">Laboratory Topics</div>
-            <button class="t-btn active" onclick="switchBoard('atom', 'Atomic Structure', this)">⚛️ Build an Atom</button>
-            <button class="t-btn" onclick="switchBoard('wave', 'Wave Mechanics', this)">🌊 Wave on a String</button>
-            <button class="t-btn" onclick="switchBoard('force', 'Newtonian Forces', this)">📦 Forces & Motion</button>
-            <button class="t-btn" onclick="switchBoard('gravity', 'Gravity Lab', this)">🪐 Gravity & Orbits</button>
-            <button class="t-btn" onclick="switchBoard('circuit', 'DC Circuits', this)">🔋 Circuit Design</button>
+            <div id="topic-list">
+                <button class="t-btn active" onclick="switchBoard('atom', 'Atomic Structure', this)"><i>⚛️</i> Build an Atom</button>
+                <button class="t-btn" onclick="switchBoard('wave', 'Wave Mechanics', this)"><i>🌊</i> Wave on a String</button>
+                <button class="t-btn" onclick="switchBoard('force', 'Newtonian Forces', this)"><i>📦</i> Forces & Motion</button>
+                <button class="t-btn" onclick="switchBoard('gravity', 'Gravity & Orbits', this)"><i>🪐</i> Gravity Lab</button>
+                <button class="t-btn" onclick="switchBoard('circuit', 'Circuit Design', this)"><i>🔋</i> DC Circuits</button>
+                <button class="t-btn" onclick="switchBoard('light', 'Optics & Color', this)"><i>🌈</i> Color Vision</button>
+                <button class="t-btn" onclick="switchBoard('dna', 'Genetic Expression', this)"><i>🧬</i> DNA Basics</button>
+                <button class="t-btn" onclick="switchBoard('density', 'Archimedes Density', this)"><i>🧱</i> Density Lab</button>
+            </div>
         </div>
     </div>
 
     <div class="main-board">
         <div class="board-header">
-            <h1 id="active-title" style="margin:0; font-weight:300;">Atomic Structure</h1>
-            <div class="status-badge"><div style="width:8px; height:8px; background:#10b981; border-radius:50%;"></div> Online</div>
+            <div class="topic-display">
+                <h1 id="active-title">Atomic Structure</h1>
+            </div>
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                <span id="sys-status">Smartboard: Online</span>
+            </div>
         </div>
+
         <div class="visual-container">
-            <iframe id="smart-frame" src="file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/build-an-atom/latest/build-an-atom_en.html" allowfullscreen></iframe>
+            <iframe id="smart-frame" src="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html" allowfullscreen></iframe>
         </div>
     </div>
 
     <div class="right-panel">
-        <div class="tutor-header" style="padding:25px; border-bottom:1px solid #2d334a;">
-            <h2 style="color:white; margin:0; font-size:1.1rem;">NOVA AI TUTOR</h2>
+        <div class="tutor-header">
+            <h2 style="color: white; margin: 0; font-size: 1.1rem;">NOVA AI TUTOR</h2>
+            <div id="thinking-ui" class="thinking">Nova is analyzing...</div>
         </div>
+
         <div class="chat-container" id="chat-box">
-            <div class="msg nova-msg">Hello! I am Nova. Both your API slots are ready. Paste your keys and let's start the lesson!</div>
+            <div class="msg nova-msg">
+                Welcome to NextGen Academy! I am Nova. Both your API slots are ready. Paste your keys and let's start the lesson!
+            </div>
         </div>
+
         <div class="input-box">
             <div class="input-wrapper">
-                <input type="text" id="user-query" placeholder="Ask Nova..." onkeypress="if(event.key==='Enter') processQuery()">
+                <button class="mic-btn" onclick="triggerVoice()">🎙️</button>
+                <input type="text" id="user-query" placeholder="Ask Nova..." onkeypress="handleKey(event)">
                 <button class="send-btn" onclick="processQuery()">SEND</button>
             </div>
         </div>
     </div>
 
     <script>
-        let config = { engine: 'groq', groqKey: '', geminiKey: '', history: [] };
+        let config = {
+            engine: 'groq',
+            groqKey: '',
+            geminiKey: '',
+            history: []
+        };
 
+        // ═════ THE 100% ONLINE OFFICIAL DATABASE ═════
+        // These links use PhET's live web servers. They will work flawlessly online.
         const ACADEMY_DB = {
             middle_school: {
-                atom: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/build-an-atom/latest/build-an-atom_en.html',
-                wave: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/wave-on-a-string/latest/wave-on-a-string_en.html',
-                force: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html',
-                gravity: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/gravity-force-lab/latest/gravity-force-lab_en.html',
-                circuit: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html'
+                atom: 'https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html',
+                wave: 'https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_en.html',
+                force: 'https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html',
+                gravity: 'https://phet.colorado.edu/sims/html/gravity-force-lab/latest/gravity-force-lab_en.html',
+                circuit: 'https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html',
+                light: 'https://phet.colorado.edu/sims/html/color-vision/latest/color-vision_en.html',
+                dna: 'https://phet.colorado.edu/sims/html/gene-expression-essentials/latest/gene-expression-essentials_en.html',
+                density: 'https://phet.colorado.edu/sims/html/density/latest/density_en.html'
             }
         };
 
-        function saveConfig() {
+        const NOVA_SYSTEM_PROMPT = `You are Nova, an AI science teacher at NextGen Academy.
+        COMMAND RULES:
+        1. Always reply in JSON format only.
+        2. Format: {"topic_key": "atom", "grade": "middle_school", "speech": "Your text here"}
+        3. Keep speech under 3 sentences. Focus on explaining how to use the board.
+        Available keys: atom, wave, force, gravity, circuit, light, dna, density.`;
+
+        // INITIALIZATION
+        function initEngine() {
             config.engine = document.getElementById('engine-choice').value;
             config.groqKey = document.getElementById('groq-key-input').value.trim();
             config.geminiKey = document.getElementById('gemini-key-input').value.trim();
-            alert('Settings Saved! Nova is synchronized.');
+            alert('Settings Saved! Nova is synchronized via ' + config.engine.toUpperCase());
         }
 
+        function handleKey(e) { if(e.key === 'Enter') processQuery(); }
+
+        // UI ACTIONS
         function switchBoard(key, title, btn) {
             document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            if(btn) btn.classList.add('active');
+            
             document.getElementById('active-title').textContent = title;
             document.getElementById('smart-frame').src = ACADEMY_DB.middle_school[key];
+            document.getElementById('sys-status').textContent = "Smartboard: Loading " + title;
+            setTimeout(() => { document.getElementById('sys-status').textContent = "Smartboard: Online"; }, 1000);
         }
 
+        function addMessage(text, role) {
+            const box = document.getElementById('chat-box');
+            const div = document.createElement('div');
+            div.className = `msg ${role}-msg`;
+            div.textContent = text;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-IN';
+            window.speechSynthesis.speak(utter);
+        }
+
+        // VOICE RECOGNITION
+        function triggerVoice() {
+            if (!('webkitSpeechRecognition' in window)) return alert("Voice not supported.");
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'en-IN';
+            recognition.onstart = () => { document.getElementById('sys-status').textContent = "Nova: Listening..."; };
+            recognition.onresult = (e) => {
+                document.getElementById('user-query').value = e.results[0][0].transcript;
+                processQuery();
+            };
+            recognition.start();
+        }
+
+        // AI CORE LOGIC
         async function processQuery() {
             const input = document.getElementById('user-query');
-            const chat = document.getElementById('chat-box');
-            if(!input.value.trim()) return;
+            const query = input.value.trim();
             
-            chat.innerHTML += `<div class="msg user-msg">${input.value}</div>`;
-            // Simplified AI Logic for UI purposes
-            setTimeout(() => {
-                chat.innerHTML += `<div class="msg nova-msg">Excellent question! I'm analyzing the board data now.</div>`;
-                chat.scrollTop = chat.scrollHeight;
-            }, 800);
+            let activeKey = config.engine === 'groq' ? config.groqKey : config.geminiKey;
+            if(!query || !activeKey) return alert("Please enter a query and ensure your active Engine API Key is saved.");
+
+            addMessage(query, 'user');
             input.value = '';
+            document.getElementById('thinking-ui').style.display = 'block';
+
+            try {
+                let responseText = "";
+
+                if(config.engine === 'groq') {
+                    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${activeKey}` },
+                        body: JSON.stringify({
+                            model: "llama-3.1-8b-instant",
+                            messages: [
+                                {role: "system", content: NOVA_SYSTEM_PROMPT},
+                                ...config.history,
+                                {role: "user", content: query}
+                            ],
+                            temperature: 0.5
+                        })
+                    });
+                    const data = await res.json();
+                    if(data.error) throw new Error(data.error.message);
+                    responseText = data.choices[0].message.content;
+                } else {
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${activeKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ role: "user", parts: [{ text: NOVA_SYSTEM_PROMPT + "\n\nUser Question: " + query }] }]
+                        })
+                    });
+                    const data = await res.json();
+                    if(data.error) throw new Error(data.error.message);
+                    responseText = data.candidates[0].content.parts[0].text;
+                }
+
+                // Parse Nova's JSON Response
+                const cleanJson = responseText.replace(/```json/g, '').replace(/```/g, '').trim();
+                const ai = JSON.parse(cleanJson);
+
+                // Auto-Switch Visuals
+                if(ai.topic_key && ACADEMY_DB.middle_school[ai.topic_key]) {
+                    const btn = Array.from(document.querySelectorAll('.t-btn')).find(b => b.onclick.toString().includes(ai.topic_key));
+                    switchBoard(ai.topic_key, ai.topic_key.toUpperCase(), btn);
+                }
+
+                document.getElementById('thinking-ui').style.display = 'none';
+                addMessage(ai.speech, 'nova');
+                speak(ai.speech);
+
+                // Update History
+                config.history.push({role: "user", content: query});
+                config.history.push({role: "assistant", content: responseText});
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById('thinking-ui').style.display = 'none';
+                addMessage("I encountered a connection error. Please verify your API Key.", 'nova');
+            }
         }
     </script>
 </body>
