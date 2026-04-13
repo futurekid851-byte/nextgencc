@@ -7,7 +7,7 @@
     <link rel="icon" href="data:,">
     <style>
         /* ================================================================
-        PREMIUM SMARTBOARD UI STYLING - FULL ORIGINAL VERSION
+        PREMIUM SMARTBOARD UI STYLING
         ================================================================
         */
         :root {
@@ -155,9 +155,9 @@
             <div class="section-label">Laboratory Topics</div>
             <button class="t-btn active" onclick="switchBoard('atom_basic', 'Atomic Structure', this)"><i>⚛️</i> Build an Atom</button>
             <button class="t-btn" onclick="switchBoard('wave', 'Wave Mechanics', this)"><i>🌊</i> Wave on a String</button>
-            <button class="t-btn" onclick="switchBoard('force', 'Newtonian Forces', this)"><i>📦</i> Forces & Motion</button>
-            <button class="t-btn" onclick="switchBoard('gravity', 'Gravity Lab', this)"><i>🪐</i> Gravity & Orbits</button>
-            <button class="t-btn" onclick="switchBoard('circuit', 'DC Circuits', this)"><i>🔋</i> Circuit Design</button>
+            <button class="t-btn" onclick="switchBoard('force_net', 'Newtonian Forces', this)"><i>📦</i> Forces & Motion</button>
+            <button class="t-btn" onclick="switchBoard('gravity', 'Gravity Lab', this)"><i>🪐</i> Gravity Lab</button>
+            <button class="t-btn" onclick="switchBoard('circuit_intro', 'DC Circuits', this)"><i>🔋</i> Circuit Design</button>
         </div>
     </div>
 
@@ -183,7 +183,7 @@
             <div id="thinking-ui" class="thinking">Nova is analyzing request...</div>
         </div>
         <div class="chat-container" id="chat-box">
-            <div class="msg nova-msg">Hello! I am Nova. Both your API slots are ready. I can skip menus! Try asking me to open "Atomic Symbols" or the "Atom Game".</div>
+            <div class="msg nova-msg">Hello! I am Nova. My neural links to all sections are active. Ask me to open "Friction", "Circuit Labs", or "Atomic Symbols" and watch me skip the menus!</div>
         </div>
         <div class="input-box">
             <div class="input-wrapper">
@@ -196,36 +196,43 @@
 
     <script>
         let config = { engine: 'groq', groqKey: '', geminiKey: '', history: [] };
-        
-        // Array to store the page history for the Back button
         let boardHistory = []; 
 
-        // ═════ THE DEEP-LINKED ABSOLUTE DATABASE ═════
+        // ═════ THE COMPLETE DEEP-LINKED DATABASE ═════
         const ACADEMY_DB = {
             middle_school: {
-                // Deep Linking: Using ?screens=1, 2, and 3 to skip menus!
+                // ATOMS (3 Screens)
                 atom_basic: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/build-an-atom/latest/build-an-atom_en.html?screens=1',
                 atom_symbol: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/build-an-atom/latest/build-an-atom_en.html?screens=2',
                 atom_game: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/build-an-atom/latest/build-an-atom_en.html?screens=3',
                 
+                // FORCES & MOTION (4 Screens)
+                force_net: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html?screens=1',
+                force_motion: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html?screens=2',
+                force_friction: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html?screens=3',
+                force_acceleration: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html?screens=4',
+
+                // CIRCUITS (2 Screens)
+                circuit_intro: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html?screens=1',
+                circuit_lab: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html?screens=2',
+
+                // SINGLE SCREEN LABS (No deep links required)
                 wave: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/wave-on-a-string/latest/wave-on-a-string_en.html',
-                force: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html',
-                gravity: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/gravity-force-lab/latest/gravity-force-lab_en.html',
-                circuit: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html'
+                gravity: 'file:///C:/Users/HP.LAPTOP-HRORQO0V/Desktop/NextGen/html/gravity-force-lab/latest/gravity-force-lab_en.html'
             }
         };
 
-        // Nova's Brain Rules (Updated for Deep Linking)
+        // ═════ NOVA'S UPGRADED DEEP-LINKING PROMPT ═════
         const NOVA_SYSTEM_PROMPT = `You are Nova, an AI science teacher at NextGen Academy.
         COMMAND RULES:
         1. Always reply in JSON format only. Do not use markdown tags like \`\`\`json.
         2. Format MUST be exactly: {"topic_key": "atom_basic", "speech": "Your short text here"}
-        3. Available keys: 
-           - atom_basic (for general atom structure)
-           - atom_symbol (if user asks about atomic symbols/notation)
-           - atom_game (if user wants to play the atom game)
-           - wave, force, gravity, circuit.
-        Keep speech under 3 sentences. Focus on explaining what the user should do on the board.`;
+        3. Available keys for Deep Linking: 
+           - ATOM: atom_basic (structure), atom_symbol (notation), atom_game
+           - FORCES: force_net, force_motion, force_friction, force_acceleration
+           - CIRCUITS: circuit_intro (basics), circuit_lab (advanced sandbox)
+           - OTHERS: wave, gravity.
+        Listen closely to the user! If they ask about friction, use "force_friction". If they want a circuit lab, use "circuit_lab". Keep your speech under 3 sentences and encourage exploration.`;
 
         // --- System Functions ---
         function saveConfig() {
@@ -240,15 +247,21 @@
             const currentFrame = document.getElementById('smart-frame').src;
             const currentTitle = document.getElementById('active-title').textContent;
             
-            // Save to history if we are actually moving to a new page
+            // Save to history if we are moving to a NEW page
             if (currentFrame && currentFrame !== ACADEMY_DB.middle_school[key]) {
                 boardHistory.push({ url: currentFrame, title: currentTitle });
             }
 
-            // Update UI Sidebar selection
+            // Update UI Sidebar highlighting (finds base word like 'force' or 'atom')
             if (btn) {
                 document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
+            } else {
+                let baseKey = key.split('_')[0]; 
+                document.querySelectorAll('.t-btn').forEach(b => {
+                    b.classList.remove('active');
+                    if(b.getAttribute('onclick').includes(baseKey)) b.classList.add('active');
+                });
             }
             
             // Execute the Switch
@@ -262,11 +275,15 @@
 
         function goBack() {
             if(boardHistory.length > 0) {
-                const previousPage = boardHistory.pop(); // Remove and get the last page
+                const previousPage = boardHistory.pop(); 
                 document.getElementById('smart-frame').src = previousPage.url;
                 document.getElementById('active-title').textContent = previousPage.title;
+                
+                // Fancy status update for going back
+                document.getElementById('sys-status').textContent = "Restoring Previous State...";
+                setTimeout(() => { document.getElementById('sys-status').textContent = "Smartboard: Online"; }, 800);
             } else {
-                alert("You are currently on your first screen!");
+                alert("You are currently on your first screen! Nothing to go back to.");
             }
         }
 
@@ -302,10 +319,9 @@
             const input = document.getElementById('user-query');
             const query = input.value.trim();
             
-            // Key Validation
             let activeKey = config.engine === 'groq' ? config.groqKey : config.geminiKey;
             if(!query) return;
-            if(!activeKey) return alert(`Please enter your ${config.engine.toUpperCase()} API Key on the left.`);
+            if(!activeKey) return alert(`Please enter your ${config.engine.toUpperCase()} API Key on the left and click Save.`);
 
             addMessage(query, 'user');
             input.value = '';
@@ -332,7 +348,6 @@
                     if(data.error) throw new Error(data.error.message);
                     responseText = data.choices[0].message.content;
                 } else {
-                    // Gemini Logic
                     const formattedHistory = config.history.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{text: m.content}] }));
                     formattedHistory.push({ role: 'user', parts: [{text: query}] });
 
@@ -350,28 +365,19 @@
                     responseText = data.candidates[0].content.parts[0].text;
                 }
 
-                // Clean and Parse JSON
                 const cleanJson = responseText.replace(/```json/g, '').replace(/```/g, '').trim();
                 const aiData = JSON.parse(cleanJson);
 
-                // Auto-Switch the Board if Nova found a match
                 if(aiData.topic_key && ACADEMY_DB.middle_school[aiData.topic_key]) {
-                    
-                    // Create a readable title from the topic key (e.g. "atom_symbol" -> "Atom Symbol")
+                    // Create a readable title from the topic key (e.g. "force_friction" -> "Force Friction")
                     let readableTitle = aiData.topic_key.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
-                    
-                    // Try to highlight the correct button if it exists
-                    let baseKey = aiData.topic_key.split('_')[0]; // matches 'atom' to highlight 'Build an Atom' button
-                    const btn = Array.from(document.querySelectorAll('.t-btn')).find(b => b.onclick.toString().includes(baseKey));
-                    
-                    switchBoard(aiData.topic_key, readableTitle, btn);
+                    switchBoard(aiData.topic_key, readableTitle, null);
                 }
 
                 document.getElementById('thinking-ui').style.display = 'none';
                 addMessage(aiData.speech, 'nova');
                 speak(aiData.speech);
 
-                // Log History for Context
                 config.history.push({role: "user", content: query});
                 config.history.push({role: "assistant", content: responseText});
 
